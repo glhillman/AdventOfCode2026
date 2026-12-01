@@ -24,23 +24,13 @@ internal class DayClass
 
     public void Part1()
     {
-        long rslt = 1;
-        var list = _ids.OrderByDescending(x => x.Value).ToList();
-        for (int i = 0; i < 3; i++)
-        {
-            rslt *= list[i].Key;
-        }
+        long rslt = _ids.OrderByDescending(x => x.Value).ToList().Take(3).Aggregate(1, (acc, kvp) => acc * kvp.Key);
         Console.WriteLine("Part1: {0}", rslt);
     }
 
     public void Part2()
     {
-        long rslt = 1;
-        var list = _ids.OrderBy(x => x.Value).ToList();
-        for (int i = 0; i < 3; i++)
-        {
-            rslt *= list[i].Key;
-        }
+        long rslt = _ids.OrderBy(x => x.Value).ToList().Take(3).Aggregate(1, (acc, kvp) => acc * kvp.Key);
         Console.WriteLine("Part2: {0}", rslt);
     }
 
